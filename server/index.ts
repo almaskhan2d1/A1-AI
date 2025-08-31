@@ -2,6 +2,13 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
+// Load environment variables from .env file if present (for hosting on other platforms)
+try {
+  require('dotenv').config();
+} catch {
+  // dotenv not available or no .env file, use environment variables directly
+}
+
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

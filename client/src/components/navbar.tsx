@@ -1,19 +1,10 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
-import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 
 export function Navbar() {
   const [location] = useLocation();
   const { user, logout } = useAuth();
-  const { theme, setTheme } = useTheme();
-
-  const themes = [
-    { name: "neon", gradient: "from-purple-500 to-blue-600" },
-    { name: "teal", gradient: "from-teal-500 to-emerald-600" },
-    { name: "rose", gradient: "from-rose-500 to-pink-600" },
-    { name: "amber", gradient: "from-amber-500 to-orange-600" },
-  ];
 
   return (
     <nav className="navbar-glass fixed top-0 left-0 right-0 z-50 theme-transition">
@@ -38,20 +29,6 @@ export function Navbar() {
           )}
           
           <div className="flex items-center space-x-4">
-            {/* Theme Picker */}
-            <div className="flex items-center space-x-2 glass-card px-3 py-2">
-              {themes.map((t) => (
-                <button
-                  key={t.name}
-                  onClick={() => setTheme(t.name as any)}
-                  className={`w-6 h-6 rounded-full bg-gradient-to-br ${t.gradient} border-2 transition-all ${
-                    theme === t.name ? 'border-white/30' : 'border-transparent hover:border-white/30'
-                  }`}
-                  data-testid={`theme-${t.name}`}
-                />
-              ))}
-            </div>
-            
             {user ? (
               <div className="flex items-center space-x-4">
                 <Link href="/dashboard">
