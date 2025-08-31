@@ -10,9 +10,9 @@ export function Navbar() {
     <nav className="navbar-glass fixed top-0 left-0 right-0 z-50 theme-transition">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <i className="fas fa-brain text-primary-foreground text-xl"></i>
+          <Link href="/" className="navbar-brand flex items-center space-x-3">
+            <div className="logo w-10 h-10 rounded-xl flex items-center justify-center relative overflow-hidden">
+              <i className="fas fa-brain text-primary-foreground text-xl relative z-10"></i>
             </div>
             <div>
               <h1 className="text-xl font-bold text-foreground">Gemini AI</h1>
@@ -22,9 +22,9 @@ export function Navbar() {
           
           {!user && (
             <div className="hidden md:flex items-center space-x-8">
-              <a href="#features" className="text-foreground hover:text-primary transition-colors">Features</a>
-              <a href="#how-it-works" className="text-foreground hover:text-primary transition-colors">How it Works</a>
-              <a href="#demo" className="text-foreground hover:text-primary transition-colors">Demo</a>
+              <a href="#features" className="nav-link text-foreground hover:text-primary transition-colors px-3 py-2 rounded-lg">Features</a>
+              <a href="#how-it-works" className="nav-link text-foreground hover:text-primary transition-colors px-3 py-2 rounded-lg">How it Works</a>
+              <a href="#demo" className="nav-link text-foreground hover:text-primary transition-colors px-3 py-2 rounded-lg">Demo</a>
             </div>
           )}
           

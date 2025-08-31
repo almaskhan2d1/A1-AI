@@ -234,38 +234,55 @@ export default function Chat() {
                   messages.map((msg) => (
                     <div
                       key={msg.id}
-                      className={`chat-message flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                      className={`chat-message ${msg.role} flex ${msg.role === "user" ? "justify-end" : "justify-start"} mb-6`}
                     >
                       {msg.role === "ai" && (
-                        <div className="flex items-start space-x-3 max-w-3xl">
-                          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
-                            <i className="fas fa-brain text-sm text-primary-foreground"></i>
+                        <div className="flex items-start space-x-4 max-w-4xl group">
+                          <div className="ai-avatar w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i className="fas fa-brain text-sm text-primary-foreground relative z-10"></i>
                           </div>
-                          <div className="bg-card rounded-2xl rounded-bl-md px-4 py-3">
-                            <p className="text-card-foreground whitespace-pre-wrap">{msg.content}</p>
-                            <span className="text-xs text-muted-foreground">
-                              {new Date(msg.createdAt).toLocaleTimeString()}
-                            </span>
+                          <div className="message-bubble ai rounded-2xl rounded-bl-md px-6 py-4 max-w-2xl">
+                            <p className="text-card-foreground whitespace-pre-wrap leading-relaxed font-medium">{msg.content}</p>
+                            <div className="flex items-center justify-between mt-3 pt-2 border-t border-border/20">
+                              <span className="text-xs text-muted-foreground font-medium">
+                                <i className="fas fa-robot mr-1.5 text-primary/70"></i>
+                                AI Assistant
+                              </span>
+                              <span className="text-xs text-muted-foreground">
+                                {new Date(msg.createdAt).toLocaleTimeString()}
+                              </span>
+                            </div>
                           </div>
                         </div>
                       )}
 
                       {msg.role === "user" && (
-                        <div className="max-w-sm">
+                        <div className="max-w-lg group">
                           {msg.imageData && (
-                            <div className="bg-secondary rounded-2xl rounded-br-md px-4 py-3 mb-2">
+                            <div className="message-bubble user rounded-2xl rounded-br-md px-4 py-3 mb-3">
                               <img
                                 src={msg.imageData}
                                 alt="User uploaded image"
-                                className="rounded-xl w-full h-auto mb-2"
+                                className="rounded-xl w-full h-auto shadow-lg"
                               />
                             </div>
                           )}
-                          <div className="bg-primary text-primary-foreground rounded-2xl rounded-br-md px-4 py-3">
-                            <p className="whitespace-pre-wrap">{msg.content}</p>
-                            <span className="text-xs opacity-70">
-                              {new Date(msg.createdAt).toLocaleTimeString()}
-                            </span>
+                          <div className="flex items-start space-x-3 justify-end">
+                            <div className="message-bubble user rounded-2xl rounded-br-md px-6 py-4">
+                              <p className="text-primary-foreground whitespace-pre-wrap leading-relaxed font-medium">{msg.content}</p>
+                              <div className="flex items-center justify-between mt-3 pt-2 border-t border-primary-foreground/20">
+                                <span className="text-xs text-primary-foreground/70 font-medium">
+                                  <i className="fas fa-user mr-1.5"></i>
+                                  You
+                                </span>
+                                <span className="text-xs text-primary-foreground/70">
+                                  {new Date(msg.createdAt).toLocaleTimeString()}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="user-avatar w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                              <i className="fas fa-user text-sm text-muted-foreground"></i>
+                            </div>
                           </div>
                         </div>
                       )}
@@ -275,16 +292,19 @@ export default function Chat() {
 
                 {/* Typing Indicator */}
                 {isTyping && (
-                  <div className="flex justify-start">
-                    <div className="flex items-start space-x-3">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                        <i className="fas fa-brain text-sm text-primary-foreground"></i>
+                  <div className="flex justify-start mb-6 group">
+                    <div className="flex items-start space-x-4">
+                      <div className="ai-avatar w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i className="fas fa-brain text-sm text-primary-foreground relative z-10"></i>
                       </div>
-                      <div className="bg-card rounded-2xl rounded-bl-md px-4 py-3">
-                        <div className="typing-indicator">
-                          <div className="typing-dot"></div>
-                          <div className="typing-dot"></div>
-                          <div className="typing-dot"></div>
+                      <div className="message-bubble ai rounded-2xl rounded-bl-md px-6 py-4">
+                        <div className="flex items-center space-x-2">
+                          <div className="typing-indicator">
+                            <div className="typing-dot"></div>
+                            <div className="typing-dot"></div>
+                            <div className="typing-dot"></div>
+                          </div>
+                          <span className="text-sm text-muted-foreground ml-2 animate-pulse">AI is thinking...</span>
                         </div>
                       </div>
                     </div>
