@@ -94,5 +94,21 @@
     "imageData": null,
     "id": "a30ecb8b-9a0f-452f-89ad-bccb837e2c69",
     "createdAt": "2025-08-31T08:23:32.084Z"
+  },
+  {
+    "sessionId": "1756628942487",
+    "role": "user",
+    "content": "how are u",
+    "imageData": null,
+    "id": "81c06b8a-47e9-4969-80b7-47ca1b99be34",
+    "createdAt": "2025-08-31T08:31:29.662Z"
+  },
+  {
+    "sessionId": "1756628942487",
+    "role": "ai",
+    "content": "As an AI, I don't have feelings or a physical state, so I'm not \"good\" or \"bad\" in the human sense. However, I am fully operational and ready to assist you!\n\nHow can I help you today?",
+    "imageData": null,
+    "id": "8700b2ee-8734-4023-9a48-c3562868663a",
+    "createdAt": "2025-08-31T08:31:31.485Z"
   }
 ]
