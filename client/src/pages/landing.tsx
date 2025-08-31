@@ -47,15 +47,21 @@ export default function Landing() {
             </div>
             
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight tracking-tight">
-              <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-gradient">
+              <span className="block text-white font-extrabold mb-2" style={{ 
+                background: 'linear-gradient(135deg, hsl(290, 85%, 65%) 0%, hsl(320, 80%, 70%) 50%, hsl(290, 85%, 65%) 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                textShadow: '0 0 30px rgba(199, 125, 255, 0.5)'
+              }}>
                 {headline || "Transform Ideas into Intelligent Insights"}
               </span>
-              <span className="block text-foreground mt-2">with Gemini AI</span>
+              <span className="block text-white font-bold mt-2 text-shadow-lg">with Gemini AI</span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed font-medium">
+            <p className="text-xl md:text-2xl text-gray-200 mb-12 max-w-3xl mx-auto leading-relaxed font-medium">
               Experience the future of AI interaction with advanced text generation and image analysis. 
-              <span className="text-primary font-semibold">Powered by Google Gemini</span> for lightning-fast, accurate responses.
+              <span className="text-primary font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Powered by Google Gemini</span> for lightning-fast, accurate responses.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
@@ -98,7 +104,7 @@ export default function Landing() {
               <i className="fas fa-star mr-2 animate-bounce-subtle"></i>
               Features & Capabilities
             </div>
-            <h2 className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+            <h2 className="text-5xl md:text-6xl font-bold mb-8 text-white text-shadow-lg">
               Powerful AI Capabilities
             </h2>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -171,7 +177,7 @@ export default function Landing() {
       <section id="how-it-works" className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white text-shadow-lg">
               How It Works
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -223,7 +229,7 @@ export default function Landing() {
       <section id="demo" className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white text-shadow-lg">
               Try It Live
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -320,7 +326,7 @@ export default function Landing() {
             </div>
             
             <div className="relative z-10">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white text-shadow-lg">
                 Ready to Get Started?
               </h2>
               <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
