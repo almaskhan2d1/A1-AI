@@ -315,12 +315,16 @@ export default function Chat() {
               </div>
 
               {/* Chat Input */}
-              <div className="border-t border-border pt-4">
+              <div className="chat-input-container border-t border-border/30 pt-6 relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 rounded-2xl blur-xl"></div>
+                
                 {selectedFile && (
-                  <div className="mb-4 p-3 bg-secondary/50 rounded-xl flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <i className="fas fa-image text-primary"></i>
-                      <span className="text-sm text-foreground">{selectedFile.name}</span>
+                  <div className="mb-4 p-4 bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl border border-primary/20 flex items-center justify-between backdrop-blur-sm">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i className="fas fa-image text-primary-foreground text-sm"></i>
+                      </div>
+                      <span className="text-sm text-foreground font-medium">{selectedFile.name}</span>
                     </div>
                     <Button
                       variant="ghost"
@@ -329,6 +333,7 @@ export default function Chat() {
                         setSelectedFile(null);
                         if (fileInputRef.current) fileInputRef.current.value = "";
                       }}
+                      className="hover:bg-destructive/20 hover:text-destructive transition-colors rounded-xl"
                       data-testid="button-remove-file"
                     >
                       <i className="fas fa-times"></i>
@@ -336,16 +341,20 @@ export default function Chat() {
                   </div>
                 )}
 
-                <div className="flex items-end space-x-4">
-                  <div className="flex-1">
+                <div className="enhanced-chat-input flex items-end space-x-4 relative z-10">
+                  <div className="flex-1 relative">
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-accent/15 to-primary/20 rounded-2xl blur-sm opacity-50"></div>
                     <Textarea
                       placeholder="Type your message or upload an image..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       onKeyPress={handleKeyPress}
-                      className="bg-input border-border text-foreground placeholder-muted-foreground resize-none min-h-[60px] max-h-[120px]"
+                      className="enhanced-textarea relative z-10 bg-gradient-to-br from-input/90 to-card/90 border-2 border-border/40 text-foreground placeholder-muted-foreground/80 resize-none min-h-[64px] max-h-[120px] rounded-2xl px-6 py-4 text-base font-medium backdrop-blur-md transition-all duration-300 focus:border-primary/60 focus:bg-input/95 focus:shadow-lg focus:shadow-primary/10"
                       data-testid="input-message"
                     />
+                    
+                    {/* Input Glow Effect */}
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 opacity-0 transition-opacity duration-300 pointer-events-none focus-within:opacity-100"></div>
                   </div>
                   
                   <input
@@ -358,23 +367,25 @@ export default function Chat() {
                   
                   <Button
                     variant="ghost"
-                    className="upload-zone w-12 h-12 rounded-xl border-2 border-dashed border-border hover:border-primary transition-colors"
+                    className="enhanced-upload-btn w-14 h-14 rounded-2xl border-2 border-dashed border-border/60 hover:border-primary/80 transition-all duration-300 bg-gradient-to-br from-secondary/80 to-muted/80 backdrop-blur-md hover:bg-gradient-to-br hover:from-primary/20 hover:to-accent/20 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 group"
                     onClick={() => fileInputRef.current?.click()}
                     data-testid="button-upload-image"
                   >
-                    <i className="fas fa-paperclip text-muted-foreground"></i>
+                    <i className="fas fa-paperclip text-muted-foreground group-hover:text-primary transition-colors duration-300 text-lg"></i>
                   </Button>
                   
                   <Button
                     onClick={handleSendMessage}
                     disabled={(!message.trim() && !selectedFile) || sendMessageMutation.isPending}
-                    className="btn-primary w-12 h-12 rounded-xl"
+                    className="enhanced-send-btn btn-primary w-14 h-14 rounded-2xl relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 transition-all duration-300"
                     data-testid="button-send-message"
                   >
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
                     {sendMessageMutation.isPending ? (
-                      <i className="fas fa-spinner fa-spin"></i>
+                      <i className="fas fa-spinner fa-spin text-lg relative z-10"></i>
                     ) : (
-                      <i className="fas fa-paper-plane"></i>
+                      <i className="fas fa-paper-plane text-lg relative z-10 group-hover:rotate-12 transition-transform duration-300"></i>
                     )}
                   </Button>
                 </div>
