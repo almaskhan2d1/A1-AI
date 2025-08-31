@@ -33,10 +33,23 @@
     @apply border-border;
   }
 
+  html {
+    background: hsl(var(--background));
+    height: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(135deg, 
+      hsl(var(--background)) 0%,
+      hsl(260, 50%, 6%) 25%,
+      hsl(280, 45%, 8%) 50%,
+      hsl(260, 50%, 6%) 75%,
+      hsl(var(--background)) 100%);
+    background-attachment: fixed;
+    @apply text-foreground font-sans antialiased;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
+    min-height: 100vh;
   }
   
   html, body {
@@ -51,24 +64,29 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: radial-gradient(ellipse at top left, 
-      hsla(290, 85%, 65%, 0.15) 0%, 
-      hsla(320, 80%, 70%, 0.1) 25%,
-      transparent 50%),
-    radial-gradient(ellipse at bottom right, 
-      hsla(320, 80%, 70%, 0.1) 0%, 
-      hsla(290, 85%, 65%, 0.05) 25%,
-      transparent 50%);
+    background: 
+      radial-gradient(circle at 20% 20%, hsla(290, 85%, 65%, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsla(320, 80%, 70%, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, hsla(310, 75%, 68%, 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, 
+        hsla(260, 45%, 4%, 0.8) 0%,
+        hsla(280, 50%, 6%, 0.9) 50%,
+        hsla(260, 45%, 4%, 0.8) 100%);
     pointer-events: none;
     z-index: -1;
   }
   
   .glass-card {
-    background: hsla(var(--card), 0.6);
-    border: 1px solid hsla(var(--border), 0.4);
+    background: linear-gradient(135deg,
+      hsla(var(--card), 0.8) 0%,
+      hsla(280, 50%, 8%, 0.7) 50%,
+      hsla(var(--card), 0.8) 100%);
+    border: 1px solid hsla(var(--border), 0.5);
     backdrop-filter: blur(20px) saturate(1.2);
     border-radius: var(--radius);
-    box-shadow: 0 8px 32px hsla(290, 85%, 65%, 0.1);
+    box-shadow: 
+      0 8px 32px hsla(290, 85%, 65%, 0.15),
+      inset 0 1px 0 hsla(320, 80%, 70%, 0.1);
   }
   
   .btn-primary {
@@ -130,13 +148,13 @@
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
-  .chat-message {
-    animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
   .feature-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 40px hsla(var(--primary), 0.15);
+    box-shadow: 0 20px 40px hsla(var(--primary), 0.2);
+    background: linear-gradient(135deg,
+      hsla(var(--card), 0.9) 0%,
+      hsla(280, 50%, 10%, 0.8) 50%,
+      hsla(var(--card), 0.9) 100%);
   }
   
   .upload-zone {
@@ -146,7 +164,48 @@
   
   .upload-zone.drag-over {
     border-color: hsl(var(--primary));
-    background: hsla(var(--primary), 0.05);
+    background: linear-gradient(135deg,
+      hsla(var(--primary), 0.1) 0%,
+      hsla(var(--accent), 0.05) 100%);
+  }
+  
+  .chat-message {
+    animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .message {
+    background: linear-gradient(135deg,
+      hsla(var(--card), 0.6) 0%,
+      hsla(280, 50%, 8%, 0.5) 50%,
+      hsla(var(--card), 0.6) 100%);
+  }
+  
+  .message.me {
+    background: linear-gradient(135deg,
+      hsla(var(--primary), 0.9) 0%,
+      hsla(var(--accent), 0.8) 100%);
+  }
+  
+  .message.ai {
+    background: linear-gradient(135deg,
+      hsla(var(--card), 0.8) 0%,
+      hsla(280, 50%, 8%, 0.7) 50%,
+      hsla(var(--card), 0.8) 100%);
+    border: 1px solid hsla(var(--border), 0.3);
+  }
+  
+  input, textarea, select {
+    background: linear-gradient(135deg,
+      hsla(var(--input), 0.8) 0%,
+      hsla(260, 50%, 6%, 0.9) 100%) !important;
+  }
+  
+  .feature-card {
+    background: linear-gradient(135deg,
+      hsla(var(--card), 0.7) 0%,
+      hsla(280, 50%, 8%, 0.6) 50%,
+      hsla(var(--card), 0.7) 100%);
+    transition: all 0.3s ease;
   }
   
   .typing-indicator {
@@ -166,9 +225,13 @@
   .typing-dot:nth-child(3) { animation-delay: 0.4s; }
   
   .navbar-glass {
-    background: hsla(var(--background), 0.8);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid hsla(var(--border), 0.2);
+    background: linear-gradient(135deg,
+      hsla(var(--background), 0.9) 0%,
+      hsla(280, 50%, 6%, 0.85) 50%,
+      hsla(var(--background), 0.9) 100%);
+    backdrop-filter: blur(20px) saturate(1.2);
+    border-bottom: 1px solid hsla(var(--border), 0.3);
+    box-shadow: 0 4px 20px hsla(290, 85%, 65%, 0.1);
   }
 }
 
