@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { ChatHistorySidebar } from "@/components/chat-history-sidebar";
+import a1Logo from "@/assets/a1-logo.png";
 
 interface ChatMessage {
   id: string;
@@ -197,13 +199,38 @@ export default function Chat() {
 
   if (!user) return null;
 
+  const handleNewChat = async () => {
+    try {
+      const newSessionId = Date.now().toString();
+      await apiRequest("POST", "/api/chat/session", {
+        userId: user.id,
+        sessionId: newSessionId,
+      });
+      setSessionId(newSessionId);
+      window.history.pushState({}, "", `/chat?session=${newSessionId}`);
+      // Invalidate sessions cache to update sidebar
+      queryClient.invalidateQueries({ queryKey: ["/api/chat/sessions", user.id] });
+    } catch (error) {
+      console.error("Failed to start new chat:", error);
+      toast({
+        title: "Error",
+        description: "Failed to start new conversation",
+        variant: "destructive",
+      });
+    }
+  };
+
   return (
-    <div className="min-h-screen pt-20">
-      <div className="max-w-4xl mx-auto px-6 py-8">
+    <div className="min-h-screen pt-20 flex">
+      {/* Chat History Sidebar */}
+      <ChatHistorySidebar currentSessionId={sessionId} onNewChat={handleNewChat} />
+      
+      {/* Main Chat Interface */}
+      <div className="flex-1 max-w-4xl mx-auto px-6 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">AI Chat</h1>
-            <p className="text-muted-foreground">Powered by Google Gemini</p>
+            <h1 className="text-3xl font-bold text-foreground">A1 AI Chat</h1>
+            <p className="text-muted-foreground">Powered by A1 INC</p>
           </div>
           <Button 
             onClick={() => setLocation("/dashboard")}
@@ -239,14 +266,14 @@ export default function Chat() {
                       {msg.role === "ai" && (
                         <div className="flex items-start space-x-4 max-w-4xl group">
                           <div className="ai-avatar w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                            <i className="fas fa-brain text-sm text-primary-foreground relative z-10"></i>
+                            <img src={a1Logo} alt="A1 AI" className="w-6 h-6 object-contain relative z-10" />
                           </div>
                           <div className="message-bubble ai rounded-2xl rounded-bl-md px-6 py-4 max-w-2xl">
                             <p className="text-card-foreground whitespace-pre-wrap leading-relaxed font-medium">{msg.content}</p>
                             <div className="flex items-center justify-between mt-3 pt-2 border-t border-border/20">
                               <span className="text-xs text-muted-foreground font-medium">
                                 <i className="fas fa-robot mr-1.5 text-primary/70"></i>
-                                AI Assistant
+                                A1 AI Assistant
                               </span>
                               <span className="text-xs text-muted-foreground">
                                 {new Date(msg.createdAt).toLocaleTimeString()}

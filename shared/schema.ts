@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -7,13 +7,20 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  displayName: text("display_name"),
+  email: text("email"),
+  preferences: jsonb("preferences").default(sql`'{}'::jsonb`), // Store user preferences as JSON
   createdAt: timestamp("created_at").defaultNow(),
+  lastActiveAt: timestamp("last_active_at").defaultNow(),
 });
 
 export const chatSessions = pgTable("chat_sessions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull(),
   sessionId: text("session_id").notNull(),
+  title: text("title").default("New Conversation"),
+  summary: text("summary"), // AI-generated summary of the conversation
+  lastMessageAt: timestamp("last_message_at").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -29,11 +36,15 @@ export const chatMessages = pgTable("chat_messages", {
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
+  displayName: true,
+  email: true,
 });
 
 export const insertChatSessionSchema = createInsertSchema(chatSessions).pick({
   userId: true,
   sessionId: true,
+  title: true,
+  summary: true,
 });
 
 export const insertChatMessageSchema = createInsertSchema(chatMessages).pick({

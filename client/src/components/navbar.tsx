@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
+import a1Logo from "@/assets/a1-logo.png";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -12,11 +13,11 @@ export function Navbar() {
         <div className="flex items-center justify-between">
           <Link href="/" className="navbar-brand flex items-center space-x-3">
             <div className="logo w-10 h-10 rounded-xl flex items-center justify-center relative overflow-hidden">
-              <i className="fas fa-brain text-primary-foreground text-xl relative z-10"></i>
+              <img src={a1Logo} alt="A1 AI Logo" className="w-8 h-8 relative z-10 object-contain" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-foreground">Gemini AI</h1>
-              <p className="text-xs text-muted-foreground">Advanced Assistant</p>
+              <h1 className="text-xl font-bold text-foreground">A1 AI</h1>
+              <p className="text-xs text-muted-foreground">Powered by A1 INC</p>
             </div>
           </Link>
           

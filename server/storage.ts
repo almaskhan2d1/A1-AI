@@ -1,7 +1,9 @@
-import { type User, type InsertUser, type ChatSession, type InsertChatSession, type ChatMessage, type InsertChatMessage } from "@shared/schema";
+import { type User, type InsertUser, type ChatSession, type InsertChatSession, type ChatMessage, type InsertChatMessage, users, chatSessions, chatMessages } from "@shared/schema";
 import { randomUUID } from "crypto";
 import * as fs from "fs";
 import * as path from "path";
+import { db } from "./db";
+import { eq, and } from "drizzle-orm";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const USERS_FILE = path.join(DATA_DIR, "users.json");
@@ -64,7 +66,11 @@ export class FileStorage implements IStorage {
     const user: User = {
       ...insertUser,
       id: randomUUID(),
+      displayName: insertUser.displayName || null,
+      email: insertUser.email || null,
+      preferences: {},
       createdAt: new Date(),
+      lastActiveAt: new Date(),
     };
     users.push(user);
     this.writeFile(USERS_FILE, users);
@@ -76,6 +82,9 @@ export class FileStorage implements IStorage {
     const session: ChatSession = {
       ...insertSession,
       id: randomUUID(),
+      title: insertSession.title || "New Conversation",
+      summary: insertSession.summary || null,
+      lastMessageAt: new Date(),
       createdAt: new Date(),
     };
     sessions.push(session);
@@ -125,4 +134,108 @@ export class FileStorage implements IStorage {
   }
 }
 
-export const storage = new FileStorage();
+// DatabaseStorage implementation using PostgreSQL
+export class DatabaseStorage implements IStorage {
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values({
+        username: insertUser.username,
+        password: insertUser.password,
+        displayName: insertUser.displayName,
+        email: insertUser.email,
+        preferences: {},
+        lastActiveAt: new Date(),
+      })
+      .returning();
+    return user;
+  }
+
+  async createChatSession(insertSession: InsertChatSession): Promise<ChatSession> {
+    const [session] = await db
+      .insert(chatSessions)
+      .values({
+        userId: insertSession.userId,
+        sessionId: insertSession.sessionId,
+        title: insertSession.title || "New Conversation",
+        summary: insertSession.summary,
+        lastMessageAt: new Date(),
+      })
+      .returning();
+    return session;
+  }
+
+  async getChatSessionsByUserId(userId: string): Promise<ChatSession[]> {
+    return await db
+      .select()
+      .from(chatSessions)
+      .where(eq(chatSessions.userId, userId))
+      .orderBy(chatSessions.lastMessageAt);
+  }
+
+  async createChatMessage(insertMessage: InsertChatMessage): Promise<ChatMessage> {
+    const [message] = await db
+      .insert(chatMessages)
+      .values({
+        sessionId: insertMessage.sessionId,
+        role: insertMessage.role,
+        content: insertMessage.content,
+        imageData: insertMessage.imageData,
+      })
+      .returning();
+
+    // Update session's lastMessageAt
+    await db
+      .update(chatSessions)
+      .set({ lastMessageAt: new Date() })
+      .where(eq(chatSessions.sessionId, insertMessage.sessionId));
+
+    return message;
+  }
+
+  async getChatMessagesBySessionId(sessionId: string): Promise<ChatMessage[]> {
+    return await db
+      .select()
+      .from(chatMessages)
+      .where(eq(chatMessages.sessionId, sessionId))
+      .orderBy(chatMessages.createdAt);
+  }
+
+  async getUserStats(userId: string): Promise<{
+    totalChats: number;
+    totalMessages: number;
+    imagesAnalyzed: number;
+  }> {
+    const sessions = await this.getChatSessionsByUserId(userId);
+    const sessionIds = sessions.map(s => s.sessionId);
+    
+    if (sessionIds.length === 0) {
+      return { totalChats: 0, totalMessages: 0, imagesAnalyzed: 0 };
+    }
+
+    const messages = await db
+      .select()
+      .from(chatMessages)
+      .where(eq(chatMessages.role, 'user'));
+
+    const userMessages = messages.filter(msg => sessionIds.includes(msg.sessionId));
+    
+    return {
+      totalChats: sessions.length,
+      totalMessages: userMessages.length,
+      imagesAnalyzed: userMessages.filter(msg => msg.imageData).length,
+    };
+  }
+}
+
+export const storage = new DatabaseStorage();

@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { apiRequest } from "@/lib/queryClient";
+import a1Logo from "@/assets/a1-logo.png";
 
 export default function Landing() {
   const { user } = useAuth();
@@ -51,13 +52,13 @@ export default function Landing() {
                 {headline || "Transform Ideas into Intelligent Insights"}
               </span>
               <span className="block text-white font-bold text-shadow-xl animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                with Gemini AI
+                with A1 AI
               </span>
             </h1>
             
             <p className="subheading-text text-xl md:text-2xl lg:text-3xl text-gray-100 mb-14 max-w-4xl mx-auto animate-fade-in" style={{ animationDelay: '0.4s' }}>
               Experience the future of AI interaction with advanced text generation and image analysis. 
-              <span className="text-gradient-accent font-bold">Powered by Google Gemini</span> for lightning-fast, accurate responses.
+              <span className="text-gradient-accent font-bold">Powered by A1 INC</span> for lightning-fast, accurate responses.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
@@ -229,7 +230,7 @@ export default function Landing() {
               Try It Live
             </h2>
             <p className="subheading-text text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto">
-              Experience the power of Gemini AI with our interactive demo
+              Experience the power of A1 AI with our interactive demo
             </p>
           </div>
           
@@ -258,7 +259,7 @@ export default function Landing() {
               <div className="chat-message flex justify-start">
                 <div className="flex items-start space-x-3 max-w-lg">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
-                    <i className="fas fa-brain text-sm text-primary-foreground"></i>
+                    <img src={a1Logo} alt="A1 AI" className="w-5 h-5 object-contain" />
                   </div>
                   <div className="bg-card rounded-2xl rounded-bl-md px-4 py-3">
                     <p className="text-card-foreground">
@@ -282,6 +283,58 @@ export default function Landing() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Important Notice Section */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <Card className="glass-card border-2 border-primary/20 p-8 mb-16">
+            <div className="text-center mb-6">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <i className="fas fa-info-circle text-2xl text-primary-foreground"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-foreground mb-2">Important Notice</h3>
+            </div>
+            
+            <div className="max-w-4xl mx-auto space-y-6 text-center">
+              <div className="bg-primary/10 rounded-xl p-6 border border-primary/20">
+                <h4 className="text-lg font-semibold text-primary mb-3">
+                  <i className="fas fa-flask mr-2"></i>
+                  Prototype Technology
+                </h4>
+                <p className="text-muted-foreground">
+                  A1 AI is currently a prototype for future development. While we strive for excellence, 
+                  this is an experimental platform designed to showcase advanced AI capabilities.
+                </p>
+              </div>
+              
+              <div className="bg-accent/10 rounded-xl p-6 border border-accent/20">
+                <h4 className="text-lg font-semibold text-accent mb-3">
+                  <i className="fas fa-shield-alt mr-2"></i>
+                  End-to-End Encryption
+                </h4>
+                <p className="text-muted-foreground">
+                  Your data is protected with industry-standard end-to-end encryption. All conversations 
+                  and personal information are secured using advanced cryptographic protocols.
+                </p>
+              </div>
+              
+              <div className="bg-destructive/10 rounded-xl p-6 border border-destructive/20">
+                <h4 className="text-lg font-semibold text-destructive mb-3">
+                  <i className="fas fa-trash-alt mr-2"></i>
+                  Data Removal Rights
+                </h4>
+                <p className="text-muted-foreground">
+                  You have complete control over your data. To request data removal, send an email to 
+                  <a href="mailto:help.a1inc@gmail.com" className="text-primary hover:underline font-medium ml-1">
+                    help.a1inc@gmail.com
+                  </a>
+                  and we'll permanently delete your information within 48 hours.
+                </p>
+              </div>
+            </div>
+          </Card>
         </div>
       </section>
 
@@ -359,16 +412,20 @@ export default function Landing() {
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center space-x-3 mb-6">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                  <i className="fas fa-brain text-primary-foreground text-xl"></i>
+                  <img src={a1Logo} alt="A1 AI" className="w-8 h-8 object-contain" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-foreground">Gemini AI</h3>
-                  <p className="text-sm text-muted-foreground">Advanced Assistant</p>
+                  <h3 className="text-xl font-bold text-foreground">A1 AI</h3>
+                  <p className="text-sm text-muted-foreground">Powered by A1 INC</p>
                 </div>
               </div>
-              <p className="text-muted-foreground max-w-md">
+              <p className="text-muted-foreground max-w-md mb-4">
                 Empowering creativity and productivity through advanced AI technology. 
                 Experience the future of intelligent assistance today.
+              </p>
+              <p className="text-xs text-muted-foreground">
+                This is a prototype AI system with end-to-end encryption. 
+                Contact <a href="mailto:help.a1inc@gmail.com" className="text-primary hover:underline">help.a1inc@gmail.com</a> for data removal.
               </p>
             </div>
             
@@ -385,17 +442,17 @@ export default function Landing() {
             <div>
               <h4 className="font-semibold text-foreground mb-4">Support</h4>
               <ul className="space-y-2 text-muted-foreground">
-                <li><a href="#" className="hover:text-primary transition-colors">Help Center</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Terms of Service</a></li>
+                <li><a href="mailto:help.a1inc@gmail.com" className="hover:text-primary transition-colors">Help Center</a></li>
+                <li><a href="mailto:help.a1inc@gmail.com" className="hover:text-primary transition-colors">Contact Us</a></li>
+                <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms-of-service" className="hover:text-primary transition-colors">Terms of Service</Link></li>
               </ul>
             </div>
           </div>
           
           <div className="border-t border-border pt-8 mt-8 text-center">
             <p className="text-muted-foreground">
-              © 2024 Gemini AI Assistant. All rights reserved. Powered by Google Gemini.
+              © 2024 A1 AI Assistant. All rights reserved. Owned by Almas Khan & Powered by A1 INC.
             </p>
           </div>
         </div>
