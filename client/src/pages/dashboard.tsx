@@ -69,67 +69,65 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen pt-20">
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="flex items-center justify-between mb-12">
+          <div className="animate-fade-in">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
               Welcome back, <span className="text-primary">{user.username}</span>!
             </h1>
-            <p className="text-muted-foreground">Continue your AI conversations</p>
+            <p className="text-xl text-muted-foreground">Continue your AI conversations</p>
           </div>
-          <Link href="/chat">
-            <Button className="btn-primary px-6 py-3 rounded-xl" data-testid="button-new-chat">
-              <i className="fas fa-plus mr-2"></i>
-              New Chat
-            </Button>
-          </Link>
+          <Button onClick={startNewChat} className="btn-primary px-8 py-4 rounded-2xl text-lg font-bold shadow-2xl hover:shadow-purple-500/25 transition-all duration-300 group" data-testid="button-new-chat">
+            <i className="fas fa-plus mr-3 group-hover:rotate-90 transition-transform"></i>
+            New Chat
+          </Button>
         </div>
         
         {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card className="glass-card">
-            <CardContent className="p-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                  <i className="fas fa-comments text-primary-foreground"></i>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <Card className="glass-card border border-border/20 hover:border-primary/30 transition-all duration-300 hover:scale-105 group">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-6">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <i className="fas fa-comments text-2xl text-primary-foreground"></i>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-foreground" data-testid="stat-total-chats">
+                  <div className="text-3xl font-bold text-foreground mb-1" data-testid="stat-total-chats">
                     {userStats.totalChats}
                   </div>
-                  <div className="text-muted-foreground">Total Chats</div>
+                  <div className="text-muted-foreground font-medium">Total Chats</div>
                 </div>
               </div>
             </CardContent>
           </Card>
           
-          <Card className="glass-card">
-            <CardContent className="p-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                  <i className="fas fa-message text-primary-foreground"></i>
+          <Card className="glass-card border border-border/20 hover:border-primary/30 transition-all duration-300 hover:scale-105 group">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-6">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <i className="fas fa-message text-2xl text-primary-foreground"></i>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-foreground" data-testid="stat-total-messages">
+                  <div className="text-3xl font-bold text-foreground mb-1" data-testid="stat-total-messages">
                     {userStats.totalMessages}
                   </div>
-                  <div className="text-muted-foreground">Messages Sent</div>
+                  <div className="text-muted-foreground font-medium">Messages Sent</div>
                 </div>
               </div>
             </CardContent>
           </Card>
           
-          <Card className="glass-card">
-            <CardContent className="p-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                  <i className="fas fa-image text-primary-foreground"></i>
+          <Card className="glass-card border border-border/20 hover:border-primary/30 transition-all duration-300 hover:scale-105 group">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-6">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <i className="fas fa-image text-2xl text-primary-foreground"></i>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-foreground" data-testid="stat-images-analyzed">
+                  <div className="text-3xl font-bold text-foreground mb-1" data-testid="stat-images-analyzed">
                     {userStats.imagesAnalyzed}
                   </div>
-                  <div className="text-muted-foreground">Images Analyzed</div>
+                  <div className="text-muted-foreground font-medium">Images Analyzed</div>
                 </div>
               </div>
             </CardContent>
@@ -137,9 +135,12 @@ export default function Dashboard() {
         </div>
         
         {/* Recent Chat Sessions */}
-        <Card className="glass-card">
-          <CardHeader>
-            <CardTitle className="text-2xl font-semibold text-foreground">Recent Sessions</CardTitle>
+        <Card className="glass-card border border-border/20">
+          <CardHeader className="pb-6">
+            <CardTitle className="text-3xl font-bold text-foreground flex items-center">
+              <i className="fas fa-history mr-3 text-primary"></i>
+              Recent Sessions
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {recentSessions.length > 0 ? (
@@ -150,29 +151,29 @@ export default function Dashboard() {
                     href={`/chat?session=${session.sessionId}`}
                     className="block"
                   >
-                    <div className="flex items-center justify-between p-4 bg-secondary/50 rounded-xl hover:bg-secondary/70 transition-colors cursor-pointer">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                          <i className="fas fa-robot text-primary-foreground"></i>
+                    <div className="flex items-center justify-between p-6 bg-secondary/50 rounded-2xl hover:bg-secondary/70 transition-all duration-300 cursor-pointer hover:scale-[1.02] border border-border/20 hover:border-primary/30">
+                      <div className="flex items-center space-x-6">
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center">
+                          <i className="fas fa-robot text-xl text-primary-foreground"></i>
                         </div>
                         <div>
-                          <div className="font-medium text-foreground">Chat Session</div>
-                          <div className="text-sm text-muted-foreground">
+                          <div className="font-bold text-lg text-foreground">Chat Session</div>
+                          <div className="text-muted-foreground font-medium">
                             {new Date(session.createdAt).toLocaleDateString()} at{" "}
                             {new Date(session.createdAt).toLocaleTimeString()}
                           </div>
                         </div>
                       </div>
-                      <i className="fas fa-chevron-right text-muted-foreground"></i>
+                      <i className="fas fa-chevron-right text-muted-foreground text-lg"></i>
                     </div>
                   </Link>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8">
-                <i className="fas fa-comments text-4xl text-muted-foreground mb-4"></i>
-                <p className="text-muted-foreground mb-4">No chat sessions yet</p>
-                <p className="text-sm text-muted-foreground">Start your first conversation with our AI assistant!</p>
+              <div className="text-center py-12">
+                <i className="fas fa-comments text-6xl text-muted-foreground mb-6 animate-bounce-subtle"></i>
+                <p className="text-xl text-muted-foreground mb-4 font-medium">No chat sessions yet</p>
+                <p className="text-muted-foreground">Start your first conversation with our AI assistant!</p>
               </div>
             )}
             

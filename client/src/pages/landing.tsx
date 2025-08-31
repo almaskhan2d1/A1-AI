@@ -39,40 +39,39 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-6 text-center">
           <div className="max-w-4xl mx-auto">
             {/* AI-Generated Dynamic Headline */}
-            <div className="mb-8">
-              <span className="inline-flex items-center px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
-                <i className="fas fa-sparkles mr-2"></i>
-                AI-Powered Intelligence
+            <div className="mb-8 animate-fade-in">
+              <span className="inline-flex items-center px-6 py-3 rounded-full glass-card text-sm font-semibold text-primary mb-6 border border-primary/20 hover:border-primary/40 transition-all duration-300 hover:scale-105">
+                <i className="fas fa-sparkles mr-2 animate-pulse"></i>
+                ✨ AI-Powered Intelligence
               </span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-              <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                {headline}
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight tracking-tight">
+              <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-gradient">
+                {headline || "Transform Ideas into Intelligent Insights"}
               </span>
-              <br />
-              <span className="text-foreground">with Gemini AI</span>
+              <span className="block text-foreground mt-2">with Gemini AI</span>
             </h1>
             
-            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed font-medium">
               Experience the future of AI interaction with advanced text generation and image analysis. 
-              Powered by Google Gemini for lightning-fast, accurate responses.
+              <span className="text-primary font-semibold">Powered by Google Gemini</span> for lightning-fast, accurate responses.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
               <Link href="/register">
-                <Button className="btn-primary px-8 py-4 rounded-xl text-lg font-semibold shadow-2xl" data-testid="button-start-chatting">
-                  <i className="fas fa-rocket mr-2"></i>
-                  Start Chatting
+                <Button className="btn-primary px-10 py-5 rounded-2xl text-lg font-bold shadow-2xl hover:shadow-purple-500/25 transition-all duration-300 group" data-testid="button-start-chatting">
+                  <i className="fas fa-rocket mr-3 group-hover:rotate-12 transition-transform"></i>
+                  Start Chatting Free
                 </Button>
               </Link>
               <Button 
                 variant="ghost" 
-                className="glass-card px-8 py-4 rounded-xl text-lg font-semibold text-foreground hover:text-primary transition-colors"
+                className="glass-card px-10 py-5 rounded-2xl text-lg font-semibold text-foreground hover:text-primary transition-all duration-300 hover:scale-105 border border-border hover:border-primary/30"
                 onClick={() => document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })}
                 data-testid="button-watch-demo"
               >
-                <i className="fas fa-play mr-2"></i>
+                <i className="fas fa-play mr-3"></i>
                 Watch Demo
               </Button>
             </div>
@@ -92,71 +91,75 @@ export default function Landing() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-20 relative">
+      <section id="features" className="py-24 relative">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6 animate-fade-in">
+              <i className="fas fa-star mr-2 animate-bounce-subtle"></i>
+              Features & Capabilities
+            </div>
+            <h2 className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
               Powerful AI Capabilities
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
               Advanced features that make complex tasks simple and intuitive
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Text Generation Feature */}
-            <Card className="feature-card glass-card p-8 rounded-2xl transition-all duration-300 hover:scale-105">
+            <Card className="feature-card glass-card p-10 rounded-3xl transition-all duration-500 hover:scale-105 hover:rotate-1 group border border-border/20 hover:border-primary/30">
               <CardContent className="p-0">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-6">
+                <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-pen-fancy text-2xl text-primary-foreground"></i>
                 </div>
-                <h3 className="text-2xl font-semibold mb-4 text-foreground">Smart Text Generation</h3>
-                <p className="text-muted-foreground mb-6">
+                <h3 className="text-2xl font-bold mb-4 text-foreground">Smart Text Generation</h3>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
                   Generate high-quality content, from creative writing to technical documentation, 
                   powered by advanced language understanding.
                 </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Creative Writing</li>
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Code Generation</li>
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Technical Documentation</li>
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Creative Writing</li>
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Code Generation</li>
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Technical Documentation</li>
                 </ul>
               </CardContent>
             </Card>
             
             {/* Image Analysis Feature */}
-            <Card className="feature-card glass-card p-8 rounded-2xl transition-all duration-300 hover:scale-105">
+            <Card className="feature-card glass-card p-10 rounded-3xl transition-all duration-500 hover:scale-105 hover:-rotate-1 group border border-border/20 hover:border-primary/30">
               <CardContent className="p-0">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-6">
+                <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-image text-2xl text-primary-foreground"></i>
                 </div>
-                <h3 className="text-2xl font-semibold mb-4 text-foreground">Image Analysis</h3>
-                <p className="text-muted-foreground mb-6">
+                <h3 className="text-2xl font-bold mb-4 text-foreground">Image Analysis</h3>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
                   Upload any image and get detailed analysis, descriptions, and insights 
                   with advanced computer vision capabilities.
                 </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Object Detection</li>
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Scene Description</li>
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Text Extraction</li>
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Object Detection</li>
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Scene Description</li>
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Text Extraction</li>
                 </ul>
               </CardContent>
             </Card>
             
             {/* Secure & Private Feature */}
-            <Card className="feature-card glass-card p-8 rounded-2xl transition-all duration-300 hover:scale-105">
+            <Card className="feature-card glass-card p-10 rounded-3xl transition-all duration-500 hover:scale-105 hover:rotate-1 group border border-border/20 hover:border-primary/30">
               <CardContent className="p-0">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-6">
+                <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-shield-alt text-2xl text-primary-foreground"></i>
                 </div>
-                <h3 className="text-2xl font-semibold mb-4 text-foreground">Secure & Private</h3>
-                <p className="text-muted-foreground mb-6">
+                <h3 className="text-2xl font-bold mb-4 text-foreground">Secure & Private</h3>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
                   Your conversations and data are protected with enterprise-grade security. 
                   Local file storage ensures complete privacy control.
                 </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Local Storage</li>
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>API Key Protection</li>
-                  <li className="flex items-center"><i className="fas fa-check text-primary mr-2"></i>Session Management</li>
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Local Storage</li>
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>API Key Protection</li>
+                  <li className="flex items-center"><i className="fas fa-check text-primary mr-3 text-lg"></i>Session Management</li>
                 </ul>
               </CardContent>
             </Card>

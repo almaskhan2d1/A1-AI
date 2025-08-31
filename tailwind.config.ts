@@ -102,6 +102,18 @@ export default {
           "0%, 80%, 100%": { opacity: "0.3", transform: "scale(1)" },
           "40%": { opacity: "1", transform: "scale(1.2)" },
         },
+        gradient: {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+        },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(20px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "bounce-subtle": {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-4px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -109,6 +121,9 @@ export default {
         float: "float 6s ease-in-out infinite",
         slideInUp: "slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
         typing: "typing 1.4s infinite ease-in-out",
+        gradient: "gradient 3s ease infinite",
+        "fade-in": "fade-in 0.6s ease-out",
+        "bounce-subtle": "bounce-subtle 2s ease-in-out infinite",
       },
     },
   },
