@@ -62,5 +62,37 @@
     "imageData": null,
     "id": "0d1f7bcd-8ba5-4f87-8b6f-c6df91d0f324",
     "createdAt": "2025-08-31T08:11:33.200Z"
+  },
+  {
+    "sessionId": "1756628585599",
+    "role": "user",
+    "content": "How are y",
+    "imageData": null,
+    "id": "90e9ca7f-9175-4fe5-a2e2-a902606c574a",
+    "createdAt": "2025-08-31T08:23:10.490Z"
+  },
+  {
+    "sessionId": "1756628585599",
+    "role": "ai",
+    "content": "I'm doing well, thank you for asking! How are you?",
+    "imageData": null,
+    "id": "01b31563-3535-4a90-8b80-0c308782028d",
+    "createdAt": "2025-08-31T08:23:12.491Z"
+  },
+  {
+    "sessionId": "1756628585599",
+    "role": "user",
+    "content": "I'm good I'm bores",
+    "imageData": null,
+    "id": "096f2d93-ae62-4850-876b-cfdf61ba091c",
+    "createdAt": "2025-08-31T08:23:29.014Z"
+  },
+  {
+    "sessionId": "1756628585599",
+    "role": "ai",
+    "content": "Glad to hear you're doing well! Being bored can be a drag though.\n\nWhat kind of things do you usually enjoy, or are you looking for something new to try?",
+    "imageData": null,
+    "id": "a30ecb8b-9a0f-452f-89ad-bccb837e2c69",
+    "createdAt": "2025-08-31T08:23:32.084Z"
   }
 ]
