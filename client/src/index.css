@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -49,11 +49,12 @@
     @apply text-foreground font-sans antialiased;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 400;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
+    line-height: 1.65;
+    letter-spacing: -0.015em;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
     overflow-x: hidden;
     min-height: 100vh;
   }
@@ -64,6 +65,14 @@
 }
 
 @layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
   .text-shadow-lg {
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
   }
@@ -71,13 +80,89 @@
   .text-shadow-xl {
     text-shadow: 0 8px 16px rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.3);
   }
+  
+  .text-shadow-glow {
+    text-shadow: 
+      0 0 20px rgba(199, 125, 255, 0.6),
+      0 0 40px rgba(199, 125, 255, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-gradient-primary {
+    background: linear-gradient(135deg, 
+      hsl(290, 85%, 65%) 0%, 
+      hsl(320, 80%, 70%) 50%, 
+      hsl(290, 85%, 65%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-accent {
+    background: linear-gradient(135deg, 
+      hsl(320, 80%, 70%) 0%, 
+      hsl(310, 75%, 68%) 50%, 
+      hsl(320, 80%, 70%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 }
 
 @layer components {
   h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  
+  h1 {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+  
+  h3 {
+    font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.2;
+  }
+  
+  p {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  
+  .headline-text {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  
+  .subheading-text {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  
+  .body-text {
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.7;
+    text-wrap: pretty;
   }
   
   .gradient-bg {

@@ -46,22 +46,18 @@ export default function Landing() {
               </span>
             </div>
             
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight tracking-tight">
-              <span className="block text-white font-extrabold mb-2" style={{ 
-                background: 'linear-gradient(135deg, hsl(290, 85%, 65%) 0%, hsl(320, 80%, 70%) 50%, hsl(290, 85%, 65%) 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                textShadow: '0 0 30px rgba(199, 125, 255, 0.5)'
-              }}>
+            <h1 className="headline-text text-5xl md:text-7xl lg:text-8xl mb-10">
+              <span className="block text-gradient-primary text-shadow-glow mb-3 animate-fade-in">
                 {headline || "Transform Ideas into Intelligent Insights"}
               </span>
-              <span className="block text-white font-bold mt-2 text-shadow-lg">with Gemini AI</span>
+              <span className="block text-white font-bold text-shadow-xl animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                with Gemini AI
+              </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-200 mb-12 max-w-3xl mx-auto leading-relaxed font-medium">
+            <p className="subheading-text text-xl md:text-2xl lg:text-3xl text-gray-100 mb-14 max-w-4xl mx-auto animate-fade-in" style={{ animationDelay: '0.4s' }}>
               Experience the future of AI interaction with advanced text generation and image analysis. 
-              <span className="text-primary font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Powered by Google Gemini</span> for lightning-fast, accurate responses.
+              <span className="text-gradient-accent font-bold">Powered by Google Gemini</span> for lightning-fast, accurate responses.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
@@ -104,10 +100,10 @@ export default function Landing() {
               <i className="fas fa-star mr-2 animate-bounce-subtle"></i>
               Features & Capabilities
             </div>
-            <h2 className="text-5xl md:text-6xl font-bold mb-8 text-white text-shadow-lg">
+            <h2 className="headline-text text-5xl md:text-6xl lg:text-7xl mb-10 text-gradient-primary text-shadow-glow">
               Powerful AI Capabilities
             </h2>
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            <p className="subheading-text text-xl md:text-2xl lg:text-3xl text-gray-100 max-w-4xl mx-auto">
               Advanced features that make complex tasks simple and intuitive
             </p>
           </div>
@@ -119,8 +115,8 @@ export default function Landing() {
                 <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-pen-fancy text-2xl text-primary-foreground"></i>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Smart Text Generation</h3>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
+                <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white text-shadow">Smart Text Generation</h3>
+                <p className="body-text text-gray-200 mb-8 text-lg">
                   Generate high-quality content, from creative writing to technical documentation, 
                   powered by advanced language understanding.
                 </p>
@@ -138,8 +134,8 @@ export default function Landing() {
                 <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-image text-2xl text-primary-foreground"></i>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Image Analysis</h3>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
+                <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white text-shadow">Image Analysis</h3>
+                <p className="body-text text-gray-200 mb-8 text-lg">
                   Upload any image and get detailed analysis, descriptions, and insights 
                   with advanced computer vision capabilities.
                 </p>
@@ -157,8 +153,8 @@ export default function Landing() {
                 <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-primary via-accent to-primary flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-shield-alt text-2xl text-primary-foreground"></i>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Secure & Private</h3>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
+                <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white text-shadow">Secure & Private</h3>
+                <p className="body-text text-gray-200 mb-8 text-lg">
                   Your conversations and data are protected with enterprise-grade security. 
                   Local file storage ensures complete privacy control.
                 </p>
@@ -177,10 +173,10 @@ export default function Landing() {
       <section id="how-it-works" className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white text-shadow-lg">
+            <h2 className="headline-text text-4xl md:text-5xl lg:text-6xl mb-8 text-gradient-primary text-shadow-glow">
               How It Works
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="subheading-text text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto">
               Three simple steps to unlock the power of AI assistance
             </p>
           </div>
@@ -191,8 +187,8 @@ export default function Landing() {
               <div className="w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
                 <span className="text-3xl font-bold text-primary-foreground">1</span>
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-foreground">Register & Login</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white text-shadow">Register & Login</h3>
+              <p className="body-text text-gray-200 text-lg">
                 Create your account in seconds with our streamlined registration process. 
                 No email verification required.
               </p>
@@ -203,8 +199,8 @@ export default function Landing() {
               <div className="w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
                 <span className="text-3xl font-bold text-primary-foreground">2</span>
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-foreground">Chat or Upload</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white text-shadow">Chat or Upload</h3>
+              <p className="body-text text-gray-200 text-lg">
                 Start a conversation with text or upload images for analysis. 
                 Our AI understands context and provides intelligent responses.
               </p>
@@ -215,8 +211,8 @@ export default function Landing() {
               <div className="w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
                 <span className="text-3xl font-bold text-primary-foreground">3</span>
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-foreground">Get Insights</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-2xl md:text-3xl font-bold mb-6 text-white text-shadow">Get Insights</h3>
+              <p className="body-text text-gray-200 text-lg">
                 Receive detailed, accurate responses and analysis. 
                 All conversations are saved securely for future reference.
               </p>
@@ -229,10 +225,10 @@ export default function Landing() {
       <section id="demo" className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white text-shadow-lg">
+            <h2 className="headline-text text-4xl md:text-5xl lg:text-6xl mb-8 text-gradient-primary text-shadow-glow">
               Try It Live
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="subheading-text text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto">
               Experience the power of Gemini AI with our interactive demo
             </p>
           </div>
@@ -326,10 +322,10 @@ export default function Landing() {
             </div>
             
             <div className="relative z-10">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white text-shadow-lg">
+              <h2 className="headline-text text-4xl md:text-5xl lg:text-6xl mb-8 text-gradient-primary text-shadow-glow">
                 Ready to Get Started?
               </h2>
-              <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+              <p className="subheading-text text-xl md:text-2xl text-gray-100 mb-10 max-w-3xl mx-auto">
                 Join thousands of users who are already experiencing the future of AI interaction
               </p>
               
